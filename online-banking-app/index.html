@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Banque en Ligne - Espace Client</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='47' fill='%23FF6B35'/><rect y='53' width='100' height='47' fill='%23000'/></svg>">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Page de Connexion -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo"></div>
+                <h1>Connexion</h1>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Nom d'utilisateur</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div class="error-msg" id="errorMsg">Erreur de connexion</div>
+                <button type="submit" class="btn btn-primary">Se connecter</button>
+            </form>
+            <div class="login-footer">
+                <a href="#">Mot de passe oublié ?</a>
+                <a href="#">Créer un compte</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="navbar-brand">Ma Banque</div>
+            <div class="navbar-menu">
+                <a href="#" onclick="showSection('statement')">Relevé de compte</a>
+                <a href="#" onclick="showSection('transactions')">Historique des transactions</a>
+                <div class="user-profile">
+                    <div class="user-avatar">U</div>
+                    <span>Utilisateur</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <!-- Banking Statement Section -->
+            <div class="section" id="statement" style="display: none;">
+                <div class="section-header">
+                    <div class="section-icon">📄</div>
+                    <h2 class="section-title">Relevé de Compte</h2>
+                </div>
+                <div class="balance">Solde: <span id="accountBalance">0,00 €</span></div>
+                <button class="btn btn-secondary" onclick="fetchBankStatement()">Télécharger le relevé</button>
+                <div id="statementContent"></div>
+            </div>
+
+            <!-- Transaction History Section -->
+            <div class="section" id="transactions" style="display: none;">
+                <div class="section-header">
+                    <div class="section-icon">📊</div>
+                    <h2 class="section-title">Historique des Transactions</h2>
+                </div>
+                <div id="transactionHistory"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Compte Bloqué -->
+    <div class="modal" id="blockedModal">
+        <div class="modal-content">
+            <h2>Compte Bloqué</h2>
+            <p>Votre compte a été bloqué. Veuillez contacter le support.</p>
+            <button onclick="closeModal()">Fermer</button>
+        </div>
+    </div>
+
+    <!-- Modal Email Envoyé -->
+    <div class="modal" id="emailModal">
+        <div class="modal-content">
+            <h2>Email Envoyé</h2>
+            <p>Un email de confirmation a été envoyé.</p>
+            <button onclick="closeEmailModal()">Fermer</button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Banque en Ligne - Espace Client</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='47' fill='%23FF6B35'/><rect y='53' width='100' height='47' fill='%23000'/></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fc;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            display: inline-block;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 47%;
+            background: #e00808;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 47%;
+            background: #000;
+        }
+
+        /* Page de Connexion */
+        .login-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-page::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .login-page::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            bottom: -50px;
+            right: -50px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.5s;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            margin-bottom: 40px;
+        }
+
+        .login-header .logo {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 25px;
+        }
+
+        .login-header h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, #fff5f5, #ffe8e8);
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(231,76,60,0.2);
+        }
+
+        .welcome-badge::before {
+            content: '🚂';
+            margin-right: 10px;
+            font-size: 22px;
+        }
+
+        .welcome-badge span {
+            color: #e74c3c;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .login-form {
+            margin: 35px 0;
+        }
+
+        .login-form h2 {
+            color: #333;
+            margin-bottom: 35px;
+            font-size: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #e00808;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(255,107,53,0.1);
+        }
+
+        .error-msg {
+            color: #e00808;
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e00808, #e00808);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255,107,53,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255,107,53,0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #e00808;
+            border: 2px solid #e00808;
+        }
+
+        .btn-secondary:hover {
+            background: #fff5f5;
+            transform: translateY(-2px);
+        }
+
+        .login-footer {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+        }
+
+        .login-footer a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            margin: 0 12px;
+            transition: color 0.3s;
+        }
+
+        .login-footer a:hover {
+            color: #e00808;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #ffffff, #f8f9fc);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-weight: 700;
+            font-size: 20px;
+            color: #2c3e50;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .navbar-menu a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .navbar-menu a:hover {
+            color: #e00808;
+            background: #fff5f5;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .user-profile:hover {
+            background: #f8f9fa;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e00808, #e00808);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 50px;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 25px;
+            padding: 60px;
+            margin-bottom: 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(102,126,234,0.3);
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 550px;
+            width: 90%;
+            text-align: center;
+            animation: modalSlide 0.4s;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-icon {
+            font-size: 70px;
+            margin-bottom: 25px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .modal h2 {
+            color: #e00808;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .modal p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #e00808, #e00808);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.3);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .balance {
+            font-size: 38px;
+            font-weight: 800;
+            color: #2c3e50;
+            margin: 20px 0;
+        }
+
+        .account-number {
+            color: #999;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .blocked-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #fee, #fcc);
+            color: #ce1d09;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        /* Sections */
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f5f5f5;
+        }
+
+        .section-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            background: linear-gradient(135deg, #d50404, #c50404);
+            box-shadow: 0 8px 20px rgba(255,107,53,0.3);
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #2c3e50;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .option-card {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,107,53,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .option-card:hover::before {
+            left: 100%;
+        }
+
+        .option-card:hover {
+            background: white;
+            border-color: #d00404;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255,107,53,0.2);
+        }
+
+        .option-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .option-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .option-desc {
+            font-size: 14px;
+            color: #999;
+        }
+
+        /* Formulaire de virement */
+        .transfer-form {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .transfer-form h3 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #b40505;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .navbar-menu {
+                display: none;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .options-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page de Connexion -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo"></div>
+                <h1>SG</h1>
+                <div class="welcome-badge">
+                    <span>Bienvenue</span>
+                </div>
+            </div>
+
+            <div class="login-form">
+                <h2>Accéder à mes comptes</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Identifiant</label>
+                        <input type="text" id="username" placeholder="Votre identifiant" required>
+                        <div class="error-msg" id="usernameError">Identifiant incorrect</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Mot de passe</label>
+                        <input type="password" id="password" placeholder="Votre mot de passe" required>
+                        <div class="error-msg" id="passwordError">Mot de passe incorrect</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Se connecter</button>
+                </form>
+                <button class="btn btn-secondary" onclick="alert('Contactez votre conseiller au 01 23 45 67 89 pour ouvrir un compte')">Ouvrir un compte</button>
+            </div>
+
+            <div class="login-footer">
+                <a href="#">Identifiant oublié ?</a>
+                <a href="#">Mot de passe oublié ?</a>
+                <a href="#">Aide & Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <div class="logo"></div>
+                <span>SG</span>
+            </div>
+            <div class="navbar-menu">
+                <a href="#" onclick="showSection('accueil')">Accueil</a>
+                <a href="#" onclick="showSection('comptes')">Mes Comptes</a>
+                <a href="#" onclick="showSection('virements')">Virements</a>
+                <a href="#" onclick="showSection('epargne')">Épargne</a>
+                <a href="#" onclick="showSection('services')">Services</a>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar">CG</div>
+                <span>Mon Profil</span>
+            </div>
+        </nav>
+
+        <div class="container">
+            <!-- Section Accueil -->
+            <div id="accueil">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <h1>Bonjour, bienvenue sur votre espace !</h1>
+                        <p>Gérez vos comptes en toute simplicité et sécurité</p>
+                    </div>
+                </div>
+
+                <!-- Mes Comptes -->
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">💳</div>
+                            <div>
+                                <div class="card-title">Compte Courant</div>
+                                <div class="account-number">FR76 3000 4025 1100 0123 4567 890</div>
+                            </div>
+                        </div>
+                        <div class="balance">635.348 €</div>
+                        <span class="blocked-badge">🔒 COMPTE BLOQUÉ</span>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #cdcec96c, #05d335dc);">💰</div>
+                            <div>
+                                <div class="card-title">VIR RECU DE: ATLAS HOSPITALITY</div>
+                                <div class="account-number">Épargne réglementée - Taux 3%</div>
+                            </div>
+                        </div>
+                        <div class="balance">+12 345,00 €</div>
+                        <div style="color: #27ae60; font-size: 14px; font-weight: 600; margin-top: 10px;">
+                            ↗ +13 815,00 € ce mois
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">💎</div>
+                            <div>
+                                <div class="card-title">Carte Bancaire</div>
+                                <div class="account-number">Visa Premier</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 20px; padding: 20px; background: linear-gradient(135deg, #434343, #000000); border-radius: 15px; color: white;">
+                            <div style="font-size: 13px; opacity: 0.8; margin-bottom: 15px;">CARTE BANCAIRE</div>
+                            <div style="font-size: 20px; letter-spacing: 3px; font-weight: 600;">**** **** **** 4532</div>
+                            <div style="display: flex; justify-content: space-between; margin-top: 20px; font-size: 14px;">
+                                <span>TITULAIRE:Céline Grute</span>
+                                <span>Exp: 12/27</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Virements -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon">💸</div>
+                        <h2 class="section-title">Virements</h2>
+                    </div>
+                    <div class="options-grid">
+                        <div class="option-card" onclick="showTransferForm()">
+                            <div class="option-icon">⚡</div>
+                            <div class="option-title">Virement Ponctuel</div>
+                            <div class="option-desc">Effectuer un virement unique</div>
+                        </div>
+                        <div class="option-card" onclick="showBlocked()">
+                            <div class="option-icon">🔄</div>
+                            <div class="option-title">Virement Permanent</div>
+                            <div class="option-desc">Virement automatique mensuel</div>
+                        </div>
+                        <div class="option-card" onclick="showBlocked()">
+                            <div class="option-icon">🌍</div>
+                            <div class="option-title">Virement International</div>
+                            <div class="option-desc">SEPA & SWIFT</div>
+                        </div>
+                        <div class="option-card" onclick="showBlocked()">
+                            <div class="option-icon">📱</div>
+                            <div class="option-title">PAYLIB</div>
+                            <div class="option-desc">Paiement mobile instantané</div>
+                        </div>
+                        <div class="option-card" onclick="showBlocked()">
+                            <div class="option-icon">🏠</div>
+                            <div class="option-title">Plan Épargne Logement</div>
+                            <div class="option-desc">Alimenter votre PEL</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suivi -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon">📊</div>
+                        <h2 class="section-title">Suivi & Gestion</h2>
+                    </div>
+                    <div class="options-grid">
+                        <div class="option-card">
+                            <div class="option-icon">📈</div>
+                            <div class="option-title">Suivi Virements</div>
+                            <div class="option-desc">Historique détaillé des opérations</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">👥</div>
+                            <div class="option-title">Gestion Bénéficiaires</div>
+                            <div class="option-desc">Ajouter et modifier vos bénéficiaires</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">📄</div>
+                            <div class="option-title">Relevés de Compte</div>
+                            <div class="option-desc">Télécharger vos relevés</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">🔔</div>
+                            <div class="option-title">Alertes & Notifications</div>
+                            <div class="option-desc">Gérer vos alertes bancaires</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Épargne -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon">🏦</div>
+                        <h2 class="section-title">Épargner</h2>
+                    </div>
+                    <div class="options-grid">
+                        <div class="option-card">
+                            <div class="option-icon">📗</div>
+                            <div class="option-title">Livret A</div>
+                            <div class="option-desc">Taux 3% - Épargne disponible</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">📘</div>
+                            <div class="option-title">LDDS</div>
+                            <div class="option-desc">Développement durable et solidaire</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">📙</div>
+                            <div class="option-title">PEL</div>
+                            <div class="option-desc">Plan Épargne Logement</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">💼</div>
+                            <div class="option-title">Assurance Vie</div>
+                            <div class="option-desc">Placement long terme sécurisé</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">🎯</div>
+                            <div class="option-title">Épargne Projet</div>
+                            <div class="option-desc">Pour vos projets personnels</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">👶</div>
+                            <div class="option-title">Livret Jeune</div>
+                            <div class="option-desc">Épargne pour les moins de 25 ans</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emprunter -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon">🏡</div>
+                        <h2 class="section-title">Emprunter</h2>
+                    </div>
+                    <div class="options-grid">
+                        <div class="option-card">
+                            <div class="option-icon">🏠</div>
+                            <div class="option-title">Crédit Immobilier</div>
+                            <div class="option-desc">Achat, construction, rénovation</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">🚗</div>
+                            <div class="option-title">Crédit Auto</div>
+                            <div class="option-desc">Financement véhicule neuf ou occasion</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">💳</div>
+                            <div class="option-title">Crédit Conso</div>
+                            <div class="option-desc">Projets personnels et équipements</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">📊</div>
+                            <div class="option-title">Simulation</div>
+                            <div class="option-desc">Calculez vos mensualités gratuitement</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">🎓</div>
+                            <div class="option-title">Prêt Étudiant</div>
+                            <div class="option-desc">Financez vos études</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">💰</div>
+                            <div class="option-title">Rachat de Crédits</div>
+                            <div class="option-desc">Regroupez vos crédits</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assurances -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon">🛡️</div>
+                        <h2 class="section-title">Mes Assurances</h2>
+                    </div>
+                    <div class="options-grid">
+                        <div class="option-card">
+                            <div class="option-icon">🏠</div>
+                            <div class="option-title">Assurance Habitation</div>
+                            <div class="option-desc">Protection complète de votre logement</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">🚗</div>
+                            <div class="option-title">Assurance Auto</div>
+                            <div class="option-desc">Couverture tous risques ou tiers</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">❤️</div>
+                            <div class="option-title">Assurance Santé</div>
+                            <div class="option-desc">Mutuelle complémentaire santé</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">✈️</div>
+                            <div class="option-title">Assurance Voyage</div>
+                            <div class="option-desc">Protection lors de vos déplacements</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">📱</div>
+                            <div class="option-title">Assurance Téléphone</div>
+                            <div class="option-desc">Protection de vos appareils mobiles</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">⚖️</div>
+                            <div class="option-title">Protection Juridique</div>
+                            <div class="option-desc">Assistance juridique complète</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services Premium -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon">⭐</div>
+                        <h2 class="section-title">Services Premium</h2>
+                    </div>
+                    <div class="options-grid">
+                        <div class="option-card">
+                            <div class="option-icon">👨‍💼</div>
+                            <div class="option-title">Conseiller Dédié</div>
+                            <div class="option-desc">Accompagnement personnalisé</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">📈</div>
+                            <div class="option-title">Gestion Patrimoine</div>
+                            <div class="option-desc">Optimisez vos investissements</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">🌟</div>
+                            <div class="option-title">Offres Privilèges</div>
+                            <div class="option-desc">Avantages exclusifs clients</div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-icon">🎁</div>
+                            <div class="option-title">Programme Fidélité</div>
+                            <div class="option-desc">Gagnez des points récompenses</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Formulaire de Virement -->
+            <div id="transferSection" style="display: none;">
+                <div class="transfer-form">
+                    <h3>💸 Effectuer un virement</h3>
+                    <form id="transferForm">
+                        <div class="form-group">
+                            <label>Compte débiteur</label>
+                            <select class="form-group input" style="width: 100%; padding: 15px 20px; border: 2px solid #e8e8e8; border-radius: 12px; font-size: 15px; background: #f8f9fa;">
+                                <option>Compte Courant - 4 567,89 €</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Nom du bénéficiaire</label>
+                            <input type="text" id="benefName" placeholder="Nom et prénom" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>IBAN du bénéficiaire</label>
+                            <input type="text" id="benefIban" placeholder="FR76 XXXX XXXX XXXX XXXX XXXX XXX" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email du bénéficiaire</label>
+                            <input type="email" id="benefEmail" placeholder="email@exemple.com" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Montant (€)</label>
+                                <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Date d'exécution</label>
+                                <input type="date" id="transferDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Motif du virement</label>
+                            <input type="text" id="reason" placeholder="Ex: Remboursement, Cadeau, etc." required>
+                        </div>
+
+                        <div style="display: flex; gap: 15px; margin-top: 30px;">
+                            <button type="submit" class="btn btn-primary">Valider le virement</button>
+                            <button type="button" class="btn btn-secondary" onclick="cancelTransfer()">Annuler</button>
+                        </div>
+                    </form>
+
+                    <div class="loading-spinner" id="loadingSpinner">
+                        <div class="spinner"></div>
+                        <p style="color: #666; font-size: 16px;">Traitement de votre virement en cours...</p>
+                        <p style="color: #999; font-size: 14px; margin-top: 10px;">Veuillez patienter quelques instants</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Compte Bloqué -->
+    <div class="modal" id="blockedModal">
+        <div class="modal-content">
+            <div class="modal-icon">🔒</div>
+            <h2>Compte Bloqué</h2>
+            <p>Votre compte est actuellement bloqué pour des raisons de sécurité. Frais de Deblocage:34.800 £ Toutes les opérations de virement sont temporairement suspendues.</p>
+            <p style="margin-top: 15px;"><strong>Veuillez contacter immédiatement votre conseiller au 01 23 45 67 89 pour débloquer votre compte.</strong></p>
+            <button class="btn btn-primary" onclick="closeModal()">J'ai compris</button>
+        </div>
+    </div>
+
+    <!-- Modal Email Envoyé -->
+    <div class="modal" id="emailModal">
+        <div class="modal-content">
+            <div class="modal-icon">✉️</div>
+            <h2 style="color: #27ae60;">Email envoyé avec succès !</h2>
+            <p>Un email a été envoyé à <strong id="recipientEmail"></strong> pour l'informer qu'un virement est en attente et nécessite le déblocage du compte.</p>
+            <p style="margin-top: 15px; font-weight: 600;">Le bénéficiaire doit contacter votre conseiller pour finaliser l'opération.</p>
+            <button class="btn btn-primary" onclick="closeEmailModal()">Parfait !</button>
+        </div>
+    </div>
+
+    <script>
+        // Système de connexion sécurisé
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const correctUsername = 'Celine.Grute';
+            const correctPassword = 'Grute20.';
+            
+            document.getElementById('usernameError').style.display = 'none';
+            document.getElementById('passwordError').style.display = 'none';
+            
+            if (username !== correctUsername) {
+                document.getElementById('usernameError').style.display = 'block';
+                return;
+            }
+            
+            if (password !== correctPassword) {
+                document.getElementById('passwordError').style.display = 'block';
+                return;
+            }
+            
+            // Connexion réussie
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            
+            // Afficher le modal de compte bloqué après 1 seconde
+            setTimeout(() => {
+                document.getElementById('blockedModal').style.display = 'flex';
+            }, 1000);
+        });
+
+        // Afficher formulaire de virement
+        function showTransferForm() {
+            document.getElementById('accueil').style.display = 'none';
+            document.getElementById('transferSection').style.display = 'block';
+            
+            // Définir la date d'aujourd'hui comme date minimum
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('transferDate').value = today;
+            document.getElementById('transferDate').min = today;
+        }
+
+        // Annuler le virement
+        function cancelTransfer() {
+            document.getElementById('accueil').style.display = 'block';
+            document.getElementById('transferSection').style.display = 'none';
+            document.getElementById('transferForm').reset();
+        }
+
+        // Traitement du formulaire de virement
+        document.getElementById('transferForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const benefEmail = document.getElementById('benefEmail').value;
+            const benefName = document.getElementById('benefName').value;
+            const amount = document.getElementById('amount').value;
+            
+            // Masquer le formulaire et afficher le chargement
+            document.getElementById('transferForm').style.display = 'none';
+            document.getElementById('loadingSpinner').style.display = 'block';
+            
+            // Simuler le traitement (3 secondes)
+            setTimeout(() => {
+                // Masquer le chargement
+                document.getElementById('loadingSpinner').style.display = 'none';
+                document.getElementById('transferForm').style.display = 'block';
+                
+                // Envoyer l'email (simulation)
+                sendEmailNotification(benefEmail, benefName, amount);
+                
+                // Afficher le modal de compte bloqué
+                document.getElementById('blockedModal').style.display = 'flex';
+                
+                // Retour à l'accueil après fermeture du modal
+                setTimeout(() => {
+                    cancelTransfer();
+                }, 2000);
+            }, 3000);
+        });
+
+        // Fonction d'envoi d'email (simulation)
+        function sendEmailNotification(email, name, amount) {
+            // Dans un environnement réel, ceci appellerait une API backend
+            console.log('📧 Email envoyé à:', email);
+            console.log('Contenu:', `
+                Bonjour ${name},
+                
+                Vous avez reçu un virement de ${amount}€ qui est actuellement en attente.
+                
+                Pour débloquer ce virement, veuillez contacter votre conseiller bancaire au 01 23 45 67 89.
+                
+                Référence du virement: #${Math.random().toString(36).substr(2, 9).toUpperCase()}
+                
+                Cordialement,
+                Ma Banque
+            `);
+            
+            // Afficher le modal de confirmation d'envoi
+            document.getElementById('recipientEmail').textContent = email;
+            setTimeout(() => {
+                document.getElementById('emailModal').style.display = 'flex';
+            }, 500);
+        }
+
+        // Afficher message bloqué
+        function showBlocked() {
+            document.getElementById('blockedModal').style.display = 'flex';
+        }
+
+        // Fermer modal bloqué
+        function closeModal() {
+            document.getElementById('blockedModal').style.display = 'none';
+        }
+
+        // Fermer modal email
+        function closeEmailModal() {
+            document.getElementById('emailModal').style.display = 'none';
+        }
+
+        // Navigation entre sections
+        function showSection(section) {
+            if (section === 'accueil') {
+                document.getElementById('accueil').style.display = 'block';
+                document.getElementById('transferSection').style.display = 'none';
+            }
+        }
+
+        // Définir la date d'aujourd'hui au chargement
+        window.addEventListener('load', function() {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('transferDate');
+            if (dateInput) {
+                dateInput.min = today;
+            }
+        });
+    </script>
+</body>
+</html>
